@@ -1,0 +1,65 @@
+namespace blood_iconify
+
+test "parse icon ref valid and invalid" {
+    let r = parse_icon_ref("lucide:camera")?
+    assert r.prefix == "lucide"
+    assert r.name == "camera"
+    assert r.to_id() == "lucide:camera"
+
+    let bad_empty: IconErrorKind = try {
+        let _ = parse_icon_ref(":camera")?
+        IconErrorKind.InvalidJson
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert bad_empty == .InvalidIconName
+
+    let bad_colon: IconErrorKind = try {
+        let _ = parse_icon_ref("lucide:a:b")?
+        IconErrorKind.InvalidJson
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert bad_colon == .InvalidIconName
+}
+
+test "parse valid IconifyJSON with defaults and metadata" {
+    let json = "{\"prefix\":\"lucide\",\"width\":24,\"height\":24,\"icons\":{\"home\":{\"body\":\"<path d=\\\"M3 10l9-7 9 7\\\"/>\"},\"arrow\":{\"body\":\"<path d=\\\"M5 12h14\\\"/>\",\"width\":32,\"height\":16,\"rotate\":1,\"hFlip\":true}},\"aliases\":{\"house\":{\"parent\":\"home\"}},\"info\":{\"name\":\"Lucide\",\"total\":1500,\"author\":{\"name\":\"Lucide Contributors\"},\"license\":{\"title\":\"ISC\",\"spdx\":\"ISC\",\"url\":\"https://opensource.org/licenses/ISC\"}}}"
+    let set = parse_icon_set_json(json)?
+
+    assert set.prefix == "lucide"
+    assert set.default_width == 24
+    assert set.default_height == 24
+    assert set.has("home")
+    assert set.has("house")
+    assert set.count() == 3
+
+    let arrow = set.icons.get("arrow")?
+    assert arrow.width == 32
+    assert arrow.height == 16
+    assert arrow.transform.rotate == 1
+    assert arrow.transform.h_flip
+    assert !arrow.transform.v_flip
+
+    assert set.info.name == "Lucide"
+    assert set.info.license.spdx == "ISC"
+    assert set.info.author.name == "Lucide Contributors"
+}
+
+test "parse rejects invalid JSON and missing prefix" {
+    let bad_json: IconErrorKind = try {
+        let _ = parse_icon_set_json("{not valid json")?
+        IconErrorKind.IconNotFound
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert bad_json == .InvalidJson
+
+    let missing_prefix: IconErrorKind = try {
+        let _ = parse_icon_set_json("{\"icons\":{\"home\":{\"body\":\"<path/>\"}}}")?
+        IconErrorKind.IconNotFound
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert missing_prefix == .MissingPrefix
+}

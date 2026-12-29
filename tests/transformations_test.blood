@@ -1,0 +1,28 @@
+namespace blood_iconify
+
+test "normalize rotate and degrees" {
+    assert normalize_rotate(0) == 0
+    assert normalize_rotate(1) == 1
+    assert normalize_rotate(4) == 0
+    assert normalize_rotate(5) == 1
+    assert normalize_rotate(-1) == 3
+    assert rotate_degrees(2) == 180
+    assert rotate_degrees(-1) == 270
+}
+
+test "compose transform toggles flips and adds rotation" {
+    let p = Transform { rotate: 2, h_flip: true, v_flip: false }
+    let c = Transform { rotate: 3, h_flip: true, v_flip: true }
+    let r = compose_transform(p, c)
+    assert r.rotate == 1
+    assert !r.h_flip
+    assert r.v_flip
+}
+
+test "build svg transform for identity and combined ops" {
+    assert build_svg_transform(Transform.identity(), 0, 0, 24, 24) == ""
+    let t = Transform { rotate: 1, h_flip: true, v_flip: false }
+    let attr = build_svg_transform(t, 0, 0, 24, 24)
+    assert attr.contains("translate(24 0) scale(-1 1)")
+    assert attr.contains("rotate(90 12 12)")
+}

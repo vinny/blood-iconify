@@ -1,0 +1,33 @@
+namespace blood_iconify
+
+test "builtin collections registry preserves upstream licenses" {
+    let all = builtin_collections()
+    assert all.len() >= 6
+
+    let lucide = find_collection_meta("lucide")
+    assert lucide.is_some()
+    let meta = lucide ?? CollectionMeta {
+        prefix: "",
+        name: "",
+        license_spdx: "",
+        license_url: "",
+        author_name: "",
+        attribution_required: false,
+    }
+    assert meta.license_spdx == "ISC"
+    assert meta.attribution_required
+    assert meta.attribution().contains("ISC")
+
+    let mdi = find_collection_meta("mdi")
+    assert mdi.is_some()
+}
+
+test "parsed set metadata keeps license and attribution" {
+    let json = "{\"prefix\":\"fluent\",\"icons\":{\"home\":{\"body\":\"<path/>\"}},\"info\":{\"name\":\"Fluent UI System Icons\",\"author\":{\"name\":\"Microsoft\"},\"license\":{\"title\":\"MIT\",\"spdx\":\"MIT\",\"url\":\"https://opensource.org/licenses/MIT\"}}}"
+    let set = parse_icon_set_json(json)?
+    let meta = collection_meta_from_set(set)
+    assert meta.prefix == "fluent"
+    assert meta.license_spdx == "MIT"
+    assert meta.author_name == "Microsoft"
+    assert meta.attribution() == "Fluent UI System Icons by Microsoft (MIT)"
+}

@@ -1,0 +1,84 @@
+namespace blood_iconify
+
+test "resolve simple and chained aliases with composed transforms" {
+    let set = IconSet.new("demo")
+    set.add_icon(
+        "arrow",
+        IconData {
+            body: "<path d=\"M5 12h14\"/>",
+            width: 24,
+            height: 24,
+            left: 0,
+            top: 0,
+            transform: Transform { rotate: 1, h_flip: false, v_flip: false },
+        },
+    )
+    set.add_alias(
+        "arrow-step",
+        IconAlias {
+            parent: "arrow",
+            width: 0,
+            height: 0,
+            left: 0,
+            top: 0,
+            transform: Transform { rotate: 1, h_flip: true, v_flip: false },
+        },
+    )
+    set.add_alias(
+        "arrow-final",
+        IconAlias {
+            parent: "arrow-step",
+            width: 32,
+            height: 32,
+            left: 0,
+            top: 0,
+            transform: Transform { rotate: 3, h_flip: true, v_flip: true },
+        },
+    )
+
+    let resolved = resolve_icon(set, "arrow-final")?
+    assert resolved.width == 32
+    assert resolved.height == 32
+    // rotate: 1 + 1 + 3 = 5 => 1 (mod 4)
+    assert resolved.transform.rotate == 1
+    // h_flip: false != true != true => false
+    assert !resolved.transform.h_flip
+    // v_flip: false != false != true => true
+    assert resolved.transform.v_flip
+}
+
+test "alias cycle detection prevents infinite loops" {
+    let set = IconSet.new("demo")
+    set.add_alias(
+        "a",
+        IconAlias { parent: "b", width: 0, height: 0, left: 0, top: 0, transform: Transform.identity() },
+    )
+    set.add_alias(
+        "b",
+        IconAlias { parent: "a", width: 0, height: 0, left: 0, top: 0, transform: Transform.identity() },
+    )
+
+    let err_kind: IconErrorKind = try {
+        let _ = resolve_icon(set, "a")?
+        IconErrorKind.IconNotFound
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert err_kind == .AliasCycle
+}
+
+test "alias missing target fails cleanly" {
+    let set = IconSet.new("demo")
+    set.add_alias(
+        "orphan",
+        IconAlias { parent: "does-not-exist", width: 0, height: 0, left: 0, top: 0, transform: Transform.identity() },
+    )
+
+    let err_kind: IconErrorKind = try {
+        let _ = resolve_icon(set, "orphan")?
+        IconErrorKind.IconNotFound
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert err_kind == .AliasTargetNotFound
+}

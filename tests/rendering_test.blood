@@ -1,0 +1,61 @@
+namespace blood_iconify
+
+fn sample_icon() -> ResolvedIcon {
+    ResolvedIcon {
+        prefix: "lucide",
+        name: "home",
+        body: "<path stroke=\"currentColor\" d=\"M3 10l9-7 9 7\"/>",
+        width: 24,
+        height: 12,
+        left: 0,
+        top: 0,
+        transform: Transform.identity(),
+    }
+}
+
+test "render default svg preserves viewBox and currentColor" {
+    let svg = render_svg(sample_icon(), RenderOptions.default())?
+    assert svg.starts_with("<svg ")
+    assert svg.contains("viewBox=\"0 0 24 12\"")
+    assert svg.contains("width=\"24\" height=\"12\"")
+    assert svg.contains("currentColor")
+    assert !svg.contains("<g transform=")
+    assert svg.ends_with("</svg>")
+}
+
+test "render proportional scaling and color replacement" {
+    let opts = RenderOptions.default()
+    opts.width = 48
+    opts.color = "#0078D4"
+    let svg = render_svg(sample_icon(), opts)?
+    assert svg.contains("width=\"48\" height=\"24\"")
+    assert svg.contains("stroke=\"#0078D4\"")
+    assert svg.contains("style=\"color:#0078D4\"")
+}
+
+test "render metadata attributes and xml escaping" {
+    let opts = RenderOptions.sized(32)
+    opts.id_attr = "nav-home"
+    opts.class_name = "icon primary"
+    opts.opacity = "0.8"
+    opts.title = "Home <Main> & \"Start\""
+    opts.rotate = 1
+    let svg = render_svg(sample_icon(), opts)?
+    assert svg.contains("id=\"nav-home\"")
+    assert svg.contains("class=\"icon primary\"")
+    assert svg.contains("opacity=\"0.8\"")
+    assert svg.contains("<title>Home &lt;Main&gt; &amp; &quot;Start&quot;</title>")
+    assert svg.contains("<g transform=\"rotate(90 12 6)\">")
+}
+
+test "render rejects invalid color" {
+    let opts = RenderOptions.default()
+    opts.color = "#12345"
+    let err_kind: IconErrorKind = try {
+        let _ = render_svg(sample_icon(), opts)?
+        IconErrorKind.IconNotFound
+    } catch {
+        IconError { kind, detail: _ } => kind
+    }
+    assert err_kind == .InvalidColor
+}

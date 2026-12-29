@@ -1,0 +1,58 @@
+namespace blood_iconify
+
+test "local store resolves caches and invalidates on re-register" {
+    let store = Iconify.new()
+    let json_v1 = "{\"prefix\":\"lucide\",\"icons\":{\"home\":{\"body\":\"<path d=\\\"M1 1\\\"/>\"}}}"
+    let prefix = store.register_json(json_v1)?
+    assert prefix == "lucide"
+
+    let first = store.get("lucide:home")?
+    assert first.body.contains("M1 1")
+    assert store.cache.misses == 1
+    assert store.cache.hits == 0
+
+    let second = store.get("lucide:home")?
+    assert second.body.contains("M1 1")
+    assert store.cache.hits == 1
+
+    let matches = store.search("ho")
+    assert matches.len() == 1
+    assert matches[0] == "lucide:home"
+
+    let json_v2 = "{\"prefix\":\"lucide\",\"icons\":{\"home\":{\"body\":\"<path d=\\\"M2 2\\\"/>\"}}}"
+    let _ = store.register_json(json_v2)?
+    assert store.cache.len() == 0
+
+    let updated = store.get("lucide:home")?
+    assert updated.body.contains("M2 2")
+}
+
+test "remote url builder and offline fallback" {
+    let cfg = RemoteConfig.offline()
+    assert build_remote_icon_url(cfg, "lucide", "camera") == "https://api.iconify.design/lucide.json?icons=camera"
+
+    let store = Iconify.new()
+    let err_kind: IconErrorKind = provide { IconifyRemote.Offline() } {
+        try {
+            let _ = get_or_fetch(mut store, cfg, "lucide:camera")?
+            IconErrorKind.IconNotFound
+        } catch {
+            IconError { kind, detail: _ } => kind
+        }
+    }
+    assert err_kind == .RemoteDisabled
+}
+
+test "remote mock provider fetches registers and caches icon" {
+    let store = Iconify.new()
+    let cfg = RemoteConfig.enabled("https://api.iconify.design")
+    let payload = "{\"prefix\":\"mdi\",\"icons\":{\"android\":{\"body\":\"<path d=\\\"M6 18h12\\\"/>\"}}}"
+
+    let fetched = provide { IconifyRemote.Static(move payload) } {
+        get_or_fetch(mut store, cfg, "mdi:android")?
+    }
+
+    assert fetched.prefix == "mdi"
+    assert fetched.name == "android"
+    assert store.cache.len() == 1
+}
