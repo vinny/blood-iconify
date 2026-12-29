@@ -3,6 +3,7 @@
 [![Blood Tests](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml/badge.svg)](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Listed on blood.so](.github/badges/blood-so.svg)](https://blood.so/project/vinny--blood-iconify/?utm_source=github&utm_medium=badge)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/vinny1)
 
 Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Android, and Web.
 
