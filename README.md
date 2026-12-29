@@ -2,6 +2,8 @@
 
 [![Blood Tests](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml/badge.svg)](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Listed on blood.so](.github/badges/blood-so.svg)](https://blood.so/project/vinny--blood-iconify/?utm_source=github&utm_medium=badge)
+[![BloodPkg](https://bloodpkg.org/badge/vinny/blood-iconify.svg)](https://bloodpkg.org/pkg/vinny/blood-iconify/)
 
 Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Android, and Web.
 
