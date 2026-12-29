@@ -12,11 +12,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Collection integration test (`tests/collections_test.blood`) reading real JSON files using `test_caps: [.Fs]` so the library itself stays capability-free.
 - Interactive web Iconify Explorer demo under `examples/web-explorer/` with search, collection filter, size/color/transform controls, light/dark preview (`?theme=dark`), Blood snippet copy, license links, and SVG download.
 - Light and dark screenshots of the web explorer under `docs/screenshots/`.
+- Selective subset extractor (`extract_subset`), `IconifyJSON` exporter (`export_icon_set_json`), and Markdown license report generator (`generate_license_report`) under `src/cli/subset.blood`.
+- Renderer-agnostic `IconComponentSpec` adapter helper (`icon_spec`) under `src/integration/ui_adapter.blood`.
+- Subset round-trip, license report, UI adapter, and 500-icon scale tests (`tests/subset_and_perf_test.blood`).
 
 ### Planned
 
-- Selective icon generation CLI for smaller app builds.
-- Optional Blood `svg` and `ui` adapter components.
+- Standalone CLI command wrapper and optional Blood `svg`/`ui` widget bindings.
 
 ## [0.1.0] - 2026-12-29
 

@@ -12,8 +12,9 @@ Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Androi
 This project is built in stages:
 
 - Stage 1 (`0.1.0`): `IconifyJSON` parser, cycle-safe alias resolver, transform helpers, SVG renderer, collection license metadata registry, local store with cache, pluggable `IconifyRemote` service, host tests, and CI.
-- Stage 2 (current): starter `IconifyJSON` collections (`lucide`, `tabler`, `mdi`, `fluent`), integration test reading real collection files, interactive web Iconify Explorer demo, and screenshots.
-- Next stages: Blood `svg`/`ui` integration adapters, selective generation CLI, and broader collection packaging.
+- Stage 2: starter `IconifyJSON` collections (`lucide`, `tabler`, `mdi`, `fluent`), integration test reading real collection files, interactive web Iconify Explorer demo, and screenshots.
+- Stage 3 (current): selective subset extractor, `IconifyJSON` exporter, Markdown license report generator, `IconComponentSpec` UI adapter, and 500-icon scale test.
+- Next stages: standalone CLI binary and optional Blood `svg`/`ui` widget bindings.
 
 ## Download and install
 
@@ -89,6 +90,8 @@ let credit = meta.attribution()
 - `src/collections/` holds collection metadata helpers and the built-in catalog for `lucide`, `tabler`, `mdi`, `fluent`, `ph`, and `fa6-solid`.
 - `src/renderer/` holds color validation and standalone SVG rendering.
 - `src/loader/` holds the in-memory `IconCache`, offline `Iconify` store, and pluggable `IconifyRemote` service.
+- `src/cli/` holds selective subset extraction, `IconifyJSON` export, and Markdown license report generation.
+- `src/integration/` holds the renderer-agnostic `IconComponentSpec` UI adapter helper.
 - `collections/` holds starter `IconifyJSON` sets (`lucide`, `tabler`, `mdi`, `fluent`) with preserved upstream license blocks.
 - `examples/web-explorer/` holds the interactive browser demo for searching, filtering, transforming, copying Blood snippets, and downloading SVGs.
 - `docs/screenshots/` holds light and dark preview screenshots of the web demo.
