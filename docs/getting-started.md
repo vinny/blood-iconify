@@ -6,15 +6,23 @@
 
 ## Add to a project
 
-Place `blood-iconify` inside your workspace (for example under `deps/blood-iconify`) and declare it in `package.blood`:
+Place `blood-iconify` inside your workspace (for example under `deps/blood-iconify`) and declare it in both `package.blood` and `workspace.blood`:
 
 ```blood
+// package.blood
 deps: [
     Dep {
         name: "blood_iconify"
         source: .Path { path: "deps/blood-iconify" }
     },
 ]
+```
+
+```blood
+// workspace.blood
+Workspace {
+    members: [".", "deps/blood-iconify"]
+}
 ```
 
 ## Basic usage

@@ -13,15 +13,23 @@ Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Androi
 
 1. Download the source archive from the [Releases page](https://github.com/vinny/blood-iconify/releases/latest).
 2. Extract it into your project (for example under `deps/blood-iconify`).
-3. Add it to your `package.blood`:
+3. Add it to your `package.blood` and `workspace.blood`:
 
 ```blood
+// package.blood
 deps: [
     Dep {
         name: "blood_iconify"
         source: .Path { path: "deps/blood-iconify" }
     },
 ]
+```
+
+```blood
+// workspace.blood
+Workspace {
+    members: [".", "deps/blood-iconify"]
+}
 ```
 
 ### From source
@@ -42,11 +50,11 @@ blood test tests/
 ### Register an IconifyJSON set and render an SVG
 
 ```blood
-let store = Iconify.new()
+let store = blood_iconify.Iconify.new()
 let json = "{\"prefix\":\"lucide\",\"icons\":{\"home\":{\"body\":\"<path stroke=\\\"currentColor\\\" d=\\\"M3 10l9-7 9 7\\\"/>\"}}}"
 let _ = store.register_json(json)?
 
-let opts = RenderOptions.sized(32)
+let opts = blood_iconify.RenderOptions.sized(32)
 opts.color = "#0078D4"
 opts.rotate = 1
 
@@ -58,14 +66,14 @@ let svg = store.render("lucide:home", opts)?
 Remote loading is disabled by default so offline and mobile builds never hit the network by accident. Pass a `RemoteConfig` and provide an `IconifyRemote` layer when you want on-demand fetches:
 
 ```blood
-let cfg = RemoteConfig.enabled("https://api.iconify.design")
+let cfg = blood_iconify.RemoteConfig.enabled("https://api.iconify.design")
 
 let icon = provide { my_http_remote_layer() } {
-    get_or_fetch(mut store, cfg, "mdi:android")?
+    blood_iconify.get_or_fetch(mut store, cfg, "mdi:android")?
 }
 ```
 
-Use `IconifyRemote.Offline()` in offline environments and `IconifyRemote.Static(payload)` in tests.
+Use `blood_iconify.IconifyRemote.Offline()` in offline environments and `blood_iconify.IconifyRemote.Static(move payload)` in tests.
 
 ### Search loaded icons and inspect licenses
 
