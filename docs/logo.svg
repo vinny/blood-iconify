@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Blood Iconify">
+  <defs>
+    <clipPath id="drop-clip">
+      <path d="M32 4C32 4 11 26.2 11 40.5C11 52.374 20.402 60 32 60C43.598 60 53 52.374 53 40.5C53 26.2 32 4 32 4Z"/>
+    </clipPath>
+    <linearGradient id="drop-grad" x1="16" y1="8" x2="48" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D93838"/>
+      <stop offset="100%" stop-color="#9E1B1B"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M32 4C32 4 11 26.2 11 40.5C11 52.374 20.402 60 32 60C43.598 60 53 52.374 53 40.5C53 26.2 32 4 32 4Z" fill="url(#drop-grad)"/>
+
+  <g clip-path="url(#drop-clip)" fill="#FFFFFF">
+    <!-- Subtle inner highlight -->
+    <path d="M22 25C18.5 30 16.5 35.2 16.5 40.5C16.5 42.5 16.9 44.3 17.5 46" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- 2x2 icon grid inside the drop -->
+    <!-- Top-left: rounded square (home/grid feel) -->
+    <rect x="20" y="29" width="10" height="10" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.3"/>
+    <!-- Top-right: circle -->
+    <circle cx="39" cy="34" r="4.8" fill="none" stroke="#FFFFFF" stroke-width="2.3"/>
+    <!-- Bottom-left: diamond/vector node -->
+    <path d="M25 43.2L30 48.2L25 53.2L20 48.2Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Bottom-right: plus icon -->
+    <path d="M39 43.8V52.6M34.6 48.2H43.4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

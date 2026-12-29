@@ -1,11 +1,18 @@
-# blood-iconify
+<div align="center">
+  <h1>
+    <img src="docs/logo.svg" alt="Blood Iconify" width="38" height="38" align="absmiddle" />
+    Blood Iconify
+  </h1>
 
-[![Blood Tests](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml/badge.svg)](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Listed on blood.so](.github/badges/blood-so.svg)](https://blood.so/project/vinny--blood-iconify/?utm_source=github&utm_medium=badge)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/vinny1)
+  <p>
+    <a href="https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml"><img src="https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml/badge.svg" alt="Blood Tests" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+    <a href="https://blood.so/project/vinny--blood-iconify/?utm_source=github&utm_medium=badge"><img src=".github/badges/blood-so.svg" alt="Listed on blood.so" /></a>
+    <a href="https://ko-fi.com/vinny1"><img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
+  </p>
 
-Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Android, and Web.
+  <p>Pure Blood port of <a href="https://iconify.design/">Iconify</a> for Windows, macOS, Android, and Web.</p>
+</div>
 
 `blood_iconify` implements the official `IconifyJSON` format natively in Blood. Apps can load icon sets offline, resolve chained aliases safely, apply rotations and flips, cache resolved icons in memory, and render clean SVG strings with zero FFI dependencies.
 
