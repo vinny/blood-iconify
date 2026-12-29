@@ -8,6 +8,7 @@
     <a href="https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml"><img src="https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml/badge.svg" alt="Blood Tests" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
     <a href="https://blood.so/project/vinny--blood-iconify/?utm_source=github&utm_medium=badge"><img src=".github/badges/blood-so.svg" alt="Listed on blood.so" /></a>
+    <a href="https://bloodpkg.org/pkg/vinny/blood-iconify/"><img src="https://bloodpkg.org/badge/vinny/blood-iconify.svg" alt="BloodPkg" /></a>
     <a href="https://ko-fi.com/vinny1"><img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
   </p>
 
