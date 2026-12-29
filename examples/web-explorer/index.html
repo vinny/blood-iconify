@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Iconify Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="header-text">
+        <h1>Blood Iconify Explorer</h1>
+        <p class="subtitle">Browse starter IconifyJSON sets, preview transforms, inspect upstream licenses, and copy Blood snippets.</p>
+      </div>
+      <div class="header-actions">
+        <span id="status-count" class="count-label" aria-live="polite">Loading icons</span>
+        <button id="theme-toggle" type="button" class="btn btn-secondary" aria-pressed="false">Dark preview</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Search and display controls">
+      <div class="control-group search-group">
+        <label for="search-input">Search</label>
+        <input id="search-input" type="search" placeholder="Search by name or prefix (e.g. home, arrow)" autocomplete="off">
+      </div>
+
+      <div class="control-group">
+        <label for="collection-select">Collection</label>
+        <select id="collection-select">
+          <option value="all">All collections</option>
+        </select>
+      </div>
+
+      <div class="control-group size-group">
+        <label for="size-range">Size <span id="size-value">32px</span></label>
+        <input id="size-range" type="range" min="16" max="72" step="4" value="32">
+      </div>
+
+      <div class="control-group color-group">
+        <label for="color-input">Color</label>
+        <div class="color-row">
+          <input id="color-input" type="color" value="#1f4e8c">
+          <input id="color-text" type="text" value="currentColor" aria-label="Color value">
+        </div>
+      </div>
+
+      <div class="control-group transform-group">
+        <span class="group-label">Transform</span>
+        <div class="transform-buttons">
+          <button id="rotate-btn" type="button" class="btn btn-small">Rotate 0°</button>
+          <button id="hflip-btn" type="button" class="btn btn-small" aria-pressed="false">Flip H</button>
+          <button id="vflip-btn" type="button" class="btn btn-small" aria-pressed="false">Flip V</button>
+          <button id="reset-btn" type="button" class="btn btn-small">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="catalog-panel" aria-label="Icon results">
+        <div id="icon-grid" class="icon-grid" role="listbox" aria-label="Icons"></div>
+        <p id="empty-state" class="empty-state" hidden>No icons match your current filter.</p>
+      </section>
+
+      <aside class="inspector" aria-label="Selected icon details">
+        <div id="inspector-empty" class="inspector-empty">
+          <p>Select an icon to preview transforms, inspect its license, copy Blood code, or download the SVG.</p>
+        </div>
+
+        <div id="inspector-content" hidden>
+          <div class="preview-stage" id="preview-stage"></div>
+
+          <div class="meta-block">
+            <h2 id="inspector-id">lucide:home</h2>
+            <p id="inspector-alias" class="alias-note" hidden></p>
+            <p id="inspector-license" class="license-line"></p>
+          </div>
+
+          <div class="snippet-block">
+            <label for="blood-snippet">Blood snippet</label>
+            <pre id="blood-snippet"><code></code></pre>
+          </div>
+
+          <div class="inspector-actions">
+            <button id="copy-id-btn" type="button" class="btn btn-secondary">Copy name</button>
+            <button id="copy-code-btn" type="button" class="btn btn-primary">Copy Blood code</button>
+            <button id="download-svg-btn" type="button" class="btn btn-secondary">Download SVG</button>
+          </div>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>Starter sets loaded from <code>collections/*.json</code>. Source code is MIT licensed; icon sets keep their upstream licenses listed in <code>LICENSES.md</code>.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
