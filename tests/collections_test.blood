@@ -1,0 +1,36 @@
+namespace blood_iconify
+
+test "starter collection JSON files parse, resolve aliases, and keep licenses" {
+    provide { std.sys.Host } {
+        let store = Iconify.new()
+
+        let lucide_json = std.sys.Fs.read_text("collections/lucide.json")?
+        let tabler_json = std.sys.Fs.read_text("collections/tabler.json")?
+        let mdi_json = std.sys.Fs.read_text("collections/mdi.json")?
+        let fluent_json = std.sys.Fs.read_text("collections/fluent.json")?
+
+        assert store.register_json(lucide_json)? == "lucide"
+        assert store.register_json(tabler_json)? == "tabler"
+        assert store.register_json(mdi_json)? == "mdi"
+        assert store.register_json(fluent_json)? == "fluent"
+
+        assert store.prefixes().len() == 4
+        assert store.collection_meta("lucide")?.license_spdx == "ISC"
+        assert store.collection_meta("tabler")?.license_spdx == "MIT"
+        assert store.collection_meta("mdi")?.license_spdx == "Apache-2.0"
+        assert store.collection_meta("fluent")?.license_spdx == "MIT"
+
+        let left_svg = store.render("tabler:arrow-left", RenderOptions.sized(24))?
+        assert left_svg.contains("scale(-1 1)")
+
+        let down_svg = store.render("tabler:arrow-down", RenderOptions.sized(32))?
+        assert down_svg.contains("rotate(90 12 12)")
+        assert down_svg.contains("width=\"32\" height=\"32\"")
+
+        let house_svg = store.render("lucide:house", RenderOptions.default())?
+        assert house_svg.contains("viewBox=\"0 0 24 24\"")
+
+        let home_matches = store.search("home")
+        assert home_matches.len() >= 4
+    }
+}
