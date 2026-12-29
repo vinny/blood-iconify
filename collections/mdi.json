@@ -1,0 +1,39 @@
+{
+  "prefix": "mdi",
+  "width": 24,
+  "height": 24,
+  "info": {
+    "name": "Material Design Icons",
+    "total": 4,
+    "version": "starter-0.1.0",
+    "author": {
+      "name": "Pictogrammers",
+      "url": "https://github.com/Templarian/MaterialDesign"
+    },
+    "license": {
+      "title": "Apache 2.0",
+      "spdx": "Apache-2.0",
+      "url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE"
+    },
+    "category": "General"
+  },
+  "icons": {
+    "home": {
+      "body": "<path fill=\"currentColor\" d=\"M10 20v-6h4v6h5v-8h3L12 3L2 12h3v8z\"/>"
+    },
+    "bookmark": {
+      "body": "<path fill=\"currentColor\" d=\"M17 3H7a2 2 0 0 0-2 2v16l7-3l7 3V5a2 2 0 0 0-2-2\"/>"
+    },
+    "star": {
+      "body": "<path fill=\"currentColor\" d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2L9.19 8.62L2 9.24l5.45 4.73L5.82 21z\"/>"
+    },
+    "layers": {
+      "body": "<path fill=\"currentColor\" d=\"m12 16l-7.36-5.73L3 11.54l9 7l9-7l-1.63-1.27zm0-2.54l7.36-5.73L21 6.46l-9-7l-9 7l1.63 1.27z\"/>"
+    }
+  },
+  "aliases": {
+    "favorite": {
+      "parent": "star"
+    }
+  }
+}
