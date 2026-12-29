@@ -257,6 +257,13 @@ function downloadSelectedSvg() {
 
 function bindControls() {
   const themeBtn = document.getElementById("theme-toggle");
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeBtn.setAttribute("aria-pressed", "true");
+    themeBtn.textContent = "Light preview";
+  }
+
   themeBtn.addEventListener("click", () => {
     const root = document.documentElement;
     const isDark = root.getAttribute("data-theme") === "dark";
