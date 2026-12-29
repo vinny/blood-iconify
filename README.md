@@ -7,10 +7,6 @@ Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Androi
 
 `blood_iconify` implements the official `IconifyJSON` format natively in Blood. Apps can load icon sets offline, resolve chained aliases safely, apply rotations and flips, cache resolved icons in memory, and render clean SVG strings with zero FFI dependencies.
 
-## Status
-
-`v0.1.0` includes the core `IconifyJSON` runtime, SVG and data URI renderer, offline store with cache, pluggable remote service, starter icon sets, selective subset/export helpers, UI adapter spec, CLI package, web Iconify Explorer demo, screenshots, documentation, tests, and CI.
-
 ## Download and install
 
 ### From a GitHub release
