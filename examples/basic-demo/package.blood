@@ -1,7 +1,7 @@
 /// Minimal runnable app exercising every major blood_iconify feature end to end.
 Package {
     name: "blood_iconify_demo"
-    version: "0.1.0"
+    version: "0.2.0"
     caps: [.Fs, .Stdio]
     deps: [
         Dep {
