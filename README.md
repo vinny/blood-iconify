@@ -7,14 +7,9 @@ Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Androi
 
 `blood_iconify` implements the official `IconifyJSON` format natively in Blood. Apps can load icon sets offline, resolve chained aliases safely, apply rotations and flips, cache resolved icons in memory, and render clean SVG strings with zero FFI dependencies.
 
-## Status and roadmap
+## Status
 
-This project is built in stages:
-
-- Stage 1 (`0.1.0`): `IconifyJSON` parser, cycle-safe alias resolver, transform helpers, SVG renderer, collection license metadata registry, local store with cache, pluggable `IconifyRemote` service, host tests, and CI.
-- Stage 2: starter `IconifyJSON` collections (`lucide`, `tabler`, `mdi`, `fluent`), integration test reading real collection files, interactive web Iconify Explorer demo, and screenshots.
-- Stage 3 (current): selective subset extractor, `IconifyJSON` exporter, Markdown license report generator, `IconComponentSpec` UI adapter, and 500-icon scale test.
-- Next stages: standalone CLI binary and optional Blood `svg`/`ui` widget bindings.
+`v0.1.0` includes the core `IconifyJSON` runtime, SVG and data URI renderer, offline store with cache, pluggable remote service, starter icon sets, selective subset/export helpers, UI adapter spec, CLI package, web Iconify Explorer demo, screenshots, documentation, tests, and CI.
 
 ## Download and install
 
@@ -83,6 +78,29 @@ let matches = store.search("home")
 let meta = store.collection_meta("lucide")?
 let credit = meta.attribution()
 ```
+
+## CLI
+
+`cli/` ships a separate workspace package (`blood_iconify_cli`) so the core library stays capability-free:
+
+```sh
+blood run blood_iconify_cli.main -- collections
+blood run blood_iconify_cli.main -- search collections/lucide.json home
+blood run blood_iconify_cli.main -- render collections/lucide.json home 32 "#0078D4"
+blood run blood_iconify_cli.main -- subset collections/tabler.json out.json arrow-left,check
+blood run blood_iconify_cli.main -- licenses collections/lucide.json collections/mdi.json
+```
+
+## Optional `pkg/svg` integration
+
+`blood_iconify` outputs standard SVG strings and UTF-8 data URIs (`store.render_data_uri`). To draw or inspect icons on the CPU with Blood's first-party `svg` package, add `svg` (`blood pkg add svg`) to your application's `package.blood` and pass the rendered SVG string directly to it.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Getting started](docs/getting-started.md)
+- [Collections and licensing](docs/collections.md)
+- [API reference](docs/api.md)
 
 ## Layout
 
