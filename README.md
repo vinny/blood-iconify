@@ -97,6 +97,7 @@ blood run blood_iconify_cli.main -- licenses collections/lucide.json collections
 - [Getting started](docs/getting-started.md)
 - [Collections and licensing](docs/collections.md)
 - [API reference](docs/api.md)
+- [Local testing guide](docs/testing-guide.md)
 
 ## Layout
 
@@ -107,6 +108,7 @@ blood run blood_iconify_cli.main -- licenses collections/lucide.json collections
 - `src/cli/` holds selective subset extraction, `IconifyJSON` export, and Markdown license report generation.
 - `src/integration/` holds the renderer-agnostic `IconComponentSpec` UI adapter helper.
 - `collections/` holds starter `IconifyJSON` sets (`lucide`, `tabler`, `mdi`, `fluent`) with preserved upstream license blocks.
+- `examples/basic-demo/` holds a runnable Blood app exercising every feature end to end.
 - `examples/web-explorer/` holds the interactive browser demo for searching, filtering, transforming, copying Blood snippets, and downloading SVGs.
 - `docs/screenshots/` holds light and dark preview screenshots of the web demo.
 - `tests/` holds unit and collection integration tests.
