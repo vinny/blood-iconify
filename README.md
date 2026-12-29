@@ -179,6 +179,10 @@ blood test tests/
 
 GitHub Actions runs both commands on every push and pull request to `main`.
 
+## Used in
+
+- [BloodRead](https://github.com/vinny/bloodread) (`v0.3.0+`): lightweight Android reader for manga, comics, PDFs, and EPUBs. Uses `blood-iconify` `v0.2.0` and `blood_iconify_ui` to rasterize a 12-icon Lucide `IconifyJSON` subset on-device into a `768×64` RGBA8 Vulkan sprite atlas with live theme tinting across Light, Dark, and OLED themes.
+
 ## Licensing
 
 The `blood-iconify` source code is licensed under MIT (see [LICENSE](LICENSE)).
