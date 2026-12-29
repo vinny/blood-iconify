@@ -76,6 +76,15 @@ body {
   font-size: 0.95rem;
 }
 
+.subtitle a {
+  color: var(--accent);
+}
+
+.subtitle code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
 .header-actions {
   display: flex;
   align-items: center;

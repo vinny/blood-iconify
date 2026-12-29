@@ -113,6 +113,8 @@ blood run blood_iconify_cli.main -- licenses collections/lucide.json collections
 
 ## Demo
 
+The web explorer previews the 30 starter entries bundled under `collections/*.json` for display only. Your Blood apps can still load any full `IconifyJSON` collection from [iconify/icon-sets](https://github.com/iconify/icon-sets) or fetch icons on demand through `IconifyRemote`.
+
 Serve the repository root with any static HTTP server and open `examples/web-explorer/`:
 
 ```sh

@@ -150,7 +150,7 @@ function renderGrid() {
   const count = document.getElementById("status-count");
   const filtered = getFilteredItems();
 
-  count.textContent = `${filtered.length} of ${state.items.length} icons`;
+  count.textContent = `${filtered.length} of ${state.items.length} preview icons`;
   empty.hidden = filtered.length > 0;
   grid.innerHTML = "";
 
