@@ -26,5 +26,7 @@ jobs:
       - name: Check and test blood_iconify
         run: |
           blood --version
+          blood pkg fetch
           blood check .
           blood test tests/
+          blood test adapters/ui/tests/

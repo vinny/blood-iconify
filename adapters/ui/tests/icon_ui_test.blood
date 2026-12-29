@@ -1,0 +1,62 @@
+namespace blood_iconify_ui
+
+test "rasterize icon produces expected RGBA8 dimensions and caches result" {
+    let store = blood_iconify.Iconify.new()
+    let json = "{\"prefix\":\"mdi\",\"icons\":{\"box\":{\"body\":\"<rect x=\\\"2\\\" y=\\\"2\\\" width=\\\"20\\\" height=\\\"20\\\" fill=\\\"currentColor\\\"/>\"}}}"
+    let _ = store.register_json(json)?
+
+    let cache = UiIconCache.new()
+    let first = icon_sized(mut store, mut cache, "mdi:box", 24, "#1f4e8c")?
+    assert first.width == 24
+    assert first.height == 24
+    assert first.pixels.len() == 24 * 24 * 4
+    assert cache.misses == 1
+    assert cache.hits == 0
+
+    // Center pixel should be opaque #1f4e8c (31, 78, 140, 255).
+    let cx: u64 = 12
+    let cy: u64 = 12
+    let off = (cy * first.width + cx) * 4
+    assert first.pixels[off] == 31
+    assert first.pixels[off + 1] == 78
+    assert first.pixels[off + 2] == 140
+    assert first.pixels[off + 3] == 255
+
+    let second = icon_sized(mut store, mut cache, "mdi:box", 24, "#1f4e8c")?
+    assert second.width == 24
+    assert cache.hits == 1
+    assert cache.len() == 1
+
+    cache.clear()
+    assert cache.len() == 0
+    assert cache.hits == 0
+    assert cache.misses == 0
+}
+
+test "icon_cache_key distinguishes size, color, and transform" {
+    let a = blood_iconify.RenderOptions.sized(24)
+    a.color = "#000000"
+    let b = blood_iconify.RenderOptions.sized(24)
+    b.color = "#ffffff"
+    let c = blood_iconify.RenderOptions.sized(24)
+    c.color = "#000000"
+    c.rotate = 1
+
+    assert icon_cache_key("lucide:home", a) != icon_cache_key("lucide:home", b)
+    assert icon_cache_key("lucide:home", a) != icon_cache_key("lucide:home", c)
+}
+
+test "render_icon_surface_bg composites over background color" {
+    let store = blood_iconify.Iconify.new()
+    let json = "{\"prefix\":\"demo\",\"icons\":{\"empty\":{\"body\":\"\"}}}"
+    let _ = store.register_json(json)?
+
+    let bg = svg.rgba(255, 255, 255, 255)
+    let surface = render_icon_surface_bg(mut store, "demo:empty", blood_iconify.RenderOptions.sized(8), bg)?
+    assert surface.width == 8
+    assert surface.height == 8
+    assert surface.pixels[0] == 255
+    assert surface.pixels[1] == 255
+    assert surface.pixels[2] == 255
+    assert surface.pixels[3] == 255
+}
