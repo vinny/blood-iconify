@@ -1,0 +1,75 @@
+namespace blood_iconify_demo
+
+fn println(line: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(std.bytes.of_str("${line}\n"))?
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } {
+    provide { std.sys.SystemFs, std.sys.SystemStdio } {
+        println("=== blood-iconify basic demo ===")?
+
+        // 1. Load starter IconifyJSON collections offline.
+        let store = blood_iconify.Iconify.new()
+        let _ = store.register_json(std.sys.Fs.read_text("collections/lucide.json")?)?
+        let _ = store.register_json(std.sys.Fs.read_text("collections/tabler.json")?)?
+        let _ = store.register_json(std.sys.Fs.read_text("collections/mdi.json")?)?
+        let _ = store.register_json(std.sys.Fs.read_text("collections/fluent.json")?)?
+        println("1. loaded collections: ${store.prefixes().len()}")?
+
+        // 2. Search across all loaded collections.
+        let matches = store.search("home")
+        println("2. search 'home' hits: ${matches.len()}")?
+
+        // 3. Resolve an icon twice to show cache miss -> hit.
+        let _ = store.get("lucide:house")?
+        let _ = store.get("lucide:house")?
+        println("3. cache stats after 2x lucide:house: hits=${store.cache.hits} misses=${store.cache.misses}")?
+
+        // 4. Render SVG with color, size, rotation, and alias transform.
+        let opts = blood_iconify.RenderOptions.sized(32)
+        opts.color = "#1f4e8c"
+        opts.rotate = 1
+        opts.title = "Back arrow"
+        let svg = store.render("tabler:arrow-left", opts.clone())?
+        println("4. rendered tabler:arrow-left SVG (${svg.len()} bytes)")?
+
+        // 5. Render as UTF-8 SVG data URI.
+        let uri = store.render_data_uri("lucide:camera", blood_iconify.RenderOptions.sized(24))?
+        println("5. data URI prefix: ${uri[0..25]}... (${uri.len()} bytes)")?
+
+        // 6. Build a renderer-agnostic UI component spec.
+        let spec = blood_iconify.icon_spec(mut store, "mdi:star", opts)?
+        println("6. ui spec id=${spec.id} size=${spec.width}x${spec.height} color=${spec.color}")?
+
+        // 7. Demonstrate remote fallback (Offline fails with RemoteDisabled; Static fetches and caches).
+        let off_cfg = blood_iconify.RemoteConfig.offline()
+        let off_res: blood_iconify.IconErrorKind = provide { blood_iconify.IconifyRemote.Offline() } {
+            try {
+                let _ = blood_iconify.get_or_fetch(mut store, off_cfg, "ph:rocket")?
+                blood_iconify.IconErrorKind.IconNotFound
+            } catch {
+                blood_iconify.IconError { kind, detail: _ } => kind
+            }
+        }
+        println("7a. offline remote fetch result: ${off_res}")?
+
+        let on_cfg = blood_iconify.RemoteConfig.enabled("https://api.iconify.design")
+        let fake_payload = "{\"prefix\":\"ph\",\"icons\":{\"rocket\":{\"body\":\"<path fill=\\\"currentColor\\\" d=\\\"M12 2L4 20l8-4 8 4z\\\"/>\"}}}"
+        let remote_icon = provide { blood_iconify.IconifyRemote.Static(move fake_payload) } {
+            blood_iconify.get_or_fetch(mut store, on_cfg, "ph:rocket")?
+        }
+        println("7b. static remote fetch cached: ${remote_icon.prefix}:${remote_icon.name}")?
+
+        // 8. Extract a minimal subset and re-parse its exported IconifyJSON.
+        let tabler_set = blood_iconify.parse_icon_set_json(std.sys.Fs.read_text("collections/tabler.json")?)?
+        let subset = blood_iconify.extract_subset(tabler_set, ["arrow-left", "check"])?
+        let exported = blood_iconify.export_icon_set_json(subset)
+        let reparsed = blood_iconify.parse_icon_set_json(exported)?
+        println("8. subset round-trip icons=${reparsed.icons.len()} license=${reparsed.info.license.spdx}")?
+
+        // 9. Print Markdown license report.
+        println("9. license report:")?
+        println(blood_iconify.generate_license_report(store))?
+        println("=== demo complete ===")?
+    }
+}
