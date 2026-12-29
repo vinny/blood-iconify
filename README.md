@@ -3,7 +3,6 @@
 [![Blood Tests](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml/badge.svg)](https://github.com/vinny/blood-iconify/actions/workflows/blood-tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Listed on blood.so](.github/badges/blood-so.svg)](https://blood.so/project/vinny--blood-iconify/?utm_source=github&utm_medium=badge)
-[![BloodPkg](https://bloodpkg.org/badge/vinny/blood-iconify.svg)](https://bloodpkg.org/pkg/vinny/blood-iconify/)
 
 Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Android, and Web.
 
@@ -87,12 +86,22 @@ let credit = meta.attribution()
 
 ## CLI
 
-`cli/` ships a separate workspace package (`blood_iconify_cli`) so the core library stays capability-free:
+`cli/` ships a separate workspace package (`blood_iconify_cli`) so the core library stays capability-free. Run commands from the repository root with `blood run blood_iconify_cli.main -- <command>`:
+
+| Command | Arguments | What it does |
+| :--- | :--- | :--- |
+| `collections` | none | Lists the built-in collection catalog with prefix, display name, and SPDX license. |
+| `search` | `<file.json> <query>` | Searches icon and alias names inside an `IconifyJSON` file and prints matching `prefix:name` ids. |
+| `render` | `<file.json> <icon_name> [size] [color]` | Resolves an icon or alias and prints the standalone SVG to stdout. Defaults to `size = 24` and `color = currentColor`. |
+| `subset` | `<file.json> <out.json> <name1,name2,...>` | Extracts only the requested icons/aliases (flattening alias chains and preserving license metadata) and writes a minimal `IconifyJSON` file. |
+| `licenses` | `<file1.json> [file2.json ...]` | Reads one or more `IconifyJSON` files and prints a Markdown attribution table with author and SPDX license. |
+
+Examples:
 
 ```sh
 blood run blood_iconify_cli.main -- collections
 blood run blood_iconify_cli.main -- search collections/lucide.json home
-blood run blood_iconify_cli.main -- render collections/lucide.json home 32 "#0078D4"
+blood run blood_iconify_cli.main -- render collections/tabler.json arrow-left 32 "#0078D4"
 blood run blood_iconify_cli.main -- subset collections/tabler.json out.json arrow-left,check
 blood run blood_iconify_cli.main -- licenses collections/lucide.json collections/mdi.json
 ```
