@@ -1,0 +1,6 @@
+/// Pure Blood port of Iconify: IconifyJSON parsing, alias resolution, transforms, SVG rendering, and offline caching.
+Package {
+    name: "blood_iconify"
+    version: "0.1.0"
+    caps: []
+}
