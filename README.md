@@ -11,8 +11,9 @@ Pure Blood port of [Iconify](https://iconify.design/) for Windows, macOS, Androi
 
 This project is built in stages:
 
-- Stage 1 (current, `0.1.0`): `IconifyJSON` parser, cycle-safe alias resolver, transform helpers, SVG renderer, collection license metadata registry, local store with cache, pluggable `IconifyRemote` service, host tests, and CI.
-- Next stages: starter icon subsets, Blood `svg`/`ui` integration adapters, selective generation CLI, and the web Iconify Explorer demo with screenshots.
+- Stage 1 (`0.1.0`): `IconifyJSON` parser, cycle-safe alias resolver, transform helpers, SVG renderer, collection license metadata registry, local store with cache, pluggable `IconifyRemote` service, host tests, and CI.
+- Stage 2 (current): starter `IconifyJSON` collections (`lucide`, `tabler`, `mdi`, `fluent`), integration test reading real collection files, interactive web Iconify Explorer demo, and screenshots.
+- Next stages: Blood `svg`/`ui` integration adapters, selective generation CLI, and broader collection packaging.
 
 ## Download and install
 
@@ -88,11 +89,24 @@ let credit = meta.attribution()
 - `src/collections/` holds collection metadata helpers and the built-in catalog for `lucide`, `tabler`, `mdi`, `fluent`, `ph`, and `fa6-solid`.
 - `src/renderer/` holds color validation and standalone SVG rendering.
 - `src/loader/` holds the in-memory `IconCache`, offline `Iconify` store, and pluggable `IconifyRemote` service.
-- `tests/` holds unit tests for parsing, aliases, transforms, rendering, caching, remote fallback, and licensing metadata.
+- `collections/` holds starter `IconifyJSON` sets (`lucide`, `tabler`, `mdi`, `fluent`) with preserved upstream license blocks.
+- `examples/web-explorer/` holds the interactive browser demo for searching, filtering, transforming, copying Blood snippets, and downloading SVGs.
+- `docs/screenshots/` holds light and dark preview screenshots of the web demo.
+- `tests/` holds unit and collection integration tests.
 
 ## Demo
 
-An interactive web Iconify Explorer demo (search, collection filter, size/color controls, light/dark preview, copy Blood snippet, license view, and SVG download) is planned for an upcoming stage and will live under `examples/web-explorer/`.
+Serve the repository root with any static HTTP server and open `examples/web-explorer/`:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Then visit `http://127.0.0.1:8000/examples/web-explorer/` (append `?theme=dark` to open in dark preview).
+
+| Light preview | Dark preview |
+| :---: | :---: |
+| ![Blood Iconify Explorer light theme](docs/screenshots/explorer-light.png) | ![Blood Iconify Explorer dark theme](docs/screenshots/explorer-dark.png) |
 
 ## Checks and tests
 

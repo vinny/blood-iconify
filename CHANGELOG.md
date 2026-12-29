@@ -6,11 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Starter `IconifyJSON` sets under `collections/` for `lucide`, `tabler`, `mdi`, and `fluent` with preserved author and license metadata.
+- Collection integration test (`tests/collections_test.blood`) reading real JSON files using `test_caps: [.Fs]` so the library itself stays capability-free.
+- Interactive web Iconify Explorer demo under `examples/web-explorer/` with search, collection filter, size/color/transform controls, light/dark preview (`?theme=dark`), Blood snippet copy, license links, and SVG download.
+- Light and dark screenshots of the web explorer under `docs/screenshots/`.
+
 ### Planned
 
-- Bundled starter icon collections (Lucide, Tabler, MDI, Fluent, Phosphor) with per-collection manifests.
 - Selective icon generation CLI for smaller app builds.
-- Interactive web Iconify Explorer demo with search, color, size, theme toggle, code copy, and SVG download.
 - Optional Blood `svg` and `ui` adapter components.
 
 ## [0.1.0] - 2026-12-29
