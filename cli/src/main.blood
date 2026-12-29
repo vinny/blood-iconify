@@ -1,0 +1,96 @@
+namespace blood_iconify_cli
+
+fn write_line(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(std.bytes.of_str("${text}\n"))?
+}
+
+fn cmd_collections() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let items = blood_iconify.builtin_collections()
+    let i: u64 = 0
+    while i < items.len() {
+        let m = items[i].clone()
+        write_line("${m.prefix}\t${m.name}\t${m.license_spdx}")?
+        i = i + 1
+    }
+}
+
+fn cmd_search(file_path: str, query: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } {
+    let text = std.sys.Fs.read_text(file_path)?
+    let store = blood_iconify.Iconify.new()
+    let _ = store.register_json(text)?
+    let hits = store.search(query)
+    let i: u64 = 0
+    while i < hits.len() {
+        write_line(hits[i])?
+        i = i + 1
+    }
+}
+
+fn cmd_render(file_path: str, icon_name: str, size_str: str, color: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } {
+    let text = std.sys.Fs.read_text(file_path)?
+    let store = blood_iconify.Iconify.new()
+    let prefix = store.register_json(text)?
+    let size: i64 = if size_str.is_empty() {
+        24
+    } else {
+        try {
+            std.num.parse_i64(size_str)?
+        } catch {
+            _ => 24
+        }
+    }
+    let opts = blood_iconify.RenderOptions.sized(size)
+    if !color.is_empty() {
+        opts.color = color.clone()
+    }
+    let svg = store.render("${prefix}:${icon_name}", opts)?
+    write_line(svg)?
+}
+
+fn cmd_subset(file_path: str, out_path: str, names_csv: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } {
+    let text = std.sys.Fs.read_text(file_path)?
+    let source = blood_iconify.parse_icon_set_json(text)?
+    let names = names_csv.split(",")
+    let subset = blood_iconify.extract_subset(source, names)?
+    let json_out = blood_iconify.export_icon_set_json(subset)
+    std.sys.write_text(out_path, json_out)?
+    write_line("wrote ${subset.icons.len()} icon(s) to ${out_path}")?
+}
+
+fn cmd_licenses(paths: Vec<str>, start: u64) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } {
+    let store = blood_iconify.Iconify.new()
+    let i = start
+    while i < paths.len() {
+        let text = std.sys.Fs.read_text(paths[i])?
+        let _ = store.register_json(text)?
+        i = i + 1
+    }
+    write_line(blood_iconify.generate_license_report(store))?
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() == 0 {
+            cmd_collections()?
+            return
+        }
+        let cmd = args[0].clone()
+        if cmd == "collections" {
+            cmd_collections()?
+        } else if cmd == "search" && args.len() >= 3 {
+            cmd_search(args[1], args[2])?
+        } else if cmd == "render" && args.len() >= 3 {
+            let size_arg = if args.len() >= 4 { args[3].clone() } else { "24" }
+            let color_arg = if args.len() >= 5 { args[4].clone() } else { "currentColor" }
+            cmd_render(args[1], args[2], size_arg, color_arg)?
+        } else if cmd == "subset" && args.len() >= 4 {
+            cmd_subset(args[1], args[2], args[3])?
+        } else if cmd == "licenses" && args.len() >= 2 {
+            cmd_licenses(args, 1)?
+        } else {
+            write_line("blood-iconify CLI (v0.1.0)")?
+            write_line("commands: collections | search <file> <q> | render <file> <name> [size] [color] | subset <file> <out> <a,b> | licenses <files...>")?
+        }
+    }
+}

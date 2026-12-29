@@ -1,0 +1,12 @@
+/// Command-line helper for inspecting, searching, subsetting, and rendering IconifyJSON files.
+Package {
+    name: "blood_iconify_cli"
+    version: "0.1.0"
+    caps: [.Fs, .Env, .Stdio]
+    deps: [
+        Dep {
+            name: "blood_iconify"
+            source: .Path { path: ".." }
+        },
+    ]
+}
