@@ -144,6 +144,8 @@ The `blood-iconify` source code is licensed under MIT (see [LICENSE](LICENSE)).
 
 Icon collections remain under their own upstream licenses (ISC, MIT, Apache 2.0, CC BY 4.0, and others). Check [LICENSES.md](LICENSES.md) before bundling or redistributing third-party icon sets.
 
+This project is an independent community port and is not affiliated with, endorsed by, or maintained by Iconify.
+
 ## AI disclosure
 
 This project was developed with AI assistance. Review and test the code against your target Blood version and platforms before production use.
