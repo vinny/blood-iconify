@@ -4,6 +4,14 @@ All notable changes to `blood-iconify` are recorded in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Optional pure Blood workspace package `blood_iconify_ui` under `adapters/ui/` using Blood's `svg` package (`pkg/svg`) to rasterize Iconify icons to RGBA8 `RasterIcon` / `svg.Surface` bitmaps with an in-memory `UiIconCache` (`icon`, `icon_sized`, `icon_with`, `render_icon_surface`, `render_icon_surface_bg`).
+- Host tests under `adapters/ui/tests/` verifying RGBA8 pixel output, cache hits/misses/clear, cache keys, and background compositing.
+- `package.lock` locking verified dependencies for the workspace, and `blood pkg fetch` + `blood test adapters/ui/tests/` in CI.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

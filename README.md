@@ -114,6 +114,20 @@ blood run blood_iconify_cli.main -- subset collections/tabler.json out.json arro
 blood run blood_iconify_cli.main -- licenses collections/lucide.json collections/mdi.json
 ```
 
+## `blood_iconify_ui` adapter
+
+`adapters/ui/` ships a separate pure Blood workspace package (`blood_iconify_ui`, `caps: []`) that rasterizes Iconify icons to RGBA8 bitmaps via Blood's `svg` package and caches them by `(id, size, color, rotate, flip, opacity)`:
+
+```blood
+let store = blood_iconify.Iconify.new()
+let _ = store.register_json(lucide_json)?
+
+let cache = blood_iconify_ui.UiIconCache.new()
+let raster = blood_iconify_ui.icon_sized(mut store, mut cache, "lucide:home", 24, "#1f4e8c")?
+```
+
+Use `blood_iconify_ui` directly or inside higher-level UI layers (such as a future `blood-design` package) without adding `svg` as a dependency to the core `blood_iconify` package.
+
 ## Optional `pkg/svg` integration
 
 `blood_iconify` outputs standard SVG strings and UTF-8 data URIs (`store.render_data_uri`). To draw or inspect icons on the CPU with Blood's first-party `svg` package, add `svg` (`blood pkg add svg`) to your application's `package.blood` and pass the rendered SVG string directly to it.
