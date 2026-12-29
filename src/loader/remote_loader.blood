@@ -35,9 +35,23 @@ pub fn build_remote_icon_url(config: RemoteConfig, prefix: str, name: str) -> st
 
 /// Effect service abstracting optional remote IconifyJSON fetching.
 /// Hosts on Windows, macOS, Android, or Web can provide an HTTP implementation;
-/// tests and offline builds can provide an offline or mock implementation.
+/// tests and offline builds can provide IconifyRemote.Offline or IconifyRemote.Static.
 pub service IconifyRemote {
     fn fetch_icon_json(prefix: str, name: str) -> str fails { IconError }
+}
+
+/// Offline layer that rejects any remote icon fetch.
+pub layer IconifyRemote.Offline(): IconifyRemote {
+    fn fetch_icon_json(_prefix: str, _name: str) -> str fails { IconError } {
+        fail IconError.new(.RemoteDisabled, "offline layer does not perform network requests")
+    }
+}
+
+/// Test/static layer that returns a fixed IconifyJSON payload.
+pub layer IconifyRemote.Static(move payload: str): IconifyRemote {
+    fn fetch_icon_json(_prefix: str, _name: str) -> str fails { IconError } {
+        payload.clone()
+    }
 }
 
 /// Resolves an icon from the local store first; if missing and remote loading is enabled,
