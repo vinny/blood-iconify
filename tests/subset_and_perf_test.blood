@@ -1,0 +1,110 @@
+namespace blood_iconify
+
+test "subset extraction flattens aliases and round-trips IconifyJSON" {
+    let source = IconSet.new("tabler")
+    source.info = IconSetInfo {
+        name: "Tabler Icons",
+        total: 2,
+        version: "1.0.0",
+        author: IconAuthor { name: "Paweł Kuna", url: "https://github.com/tabler/tabler-icons" },
+        license: IconLicense { title: "MIT", spdx: "MIT", url: "https://opensource.org/licenses/MIT" },
+        category: "UI",
+    }
+    source.add_icon(
+        "arrow-right",
+        IconData {
+            body: "<path d=\"M5 12h14\"/>",
+            width: 24,
+            height: 24,
+            left: 0,
+            top: 0,
+            transform: Transform.identity(),
+        },
+    )
+    source.add_alias(
+        "arrow-left",
+        IconAlias {
+            parent: "arrow-right",
+            width: 0,
+            height: 0,
+            left: 0,
+            top: 0,
+            transform: Transform { rotate: 0, h_flip: true, v_flip: false },
+        },
+    )
+
+    let subset = extract_subset(source, ["arrow-left"])?
+    assert subset.icons.len() == 1
+    assert subset.aliases.len() == 0
+    assert subset.info.license.spdx == "MIT"
+    assert subset.info.total == 1
+
+    let exported = export_icon_set_json(subset)
+    let reparsed = parse_icon_set_json(exported)?
+    let resolved = resolve_icon(reparsed, "arrow-left")?
+    assert resolved.transform.h_flip
+    let svg = render_svg(resolved, RenderOptions.sized(24))?
+    assert svg.contains("scale(-1 1)")
+}
+
+test "license report lists loaded collections and SPDX identifiers" {
+    let store = Iconify.new()
+    let _ = store.register_json("{\"prefix\":\"lucide\",\"icons\":{\"home\":{\"body\":\"<path/>\"}},\"info\":{\"name\":\"Lucide\",\"author\":{\"name\":\"Lucide Contributors\"},\"license\":{\"spdx\":\"ISC\"}}}")?
+    let _ = store.register_json("{\"prefix\":\"mdi\",\"icons\":{\"star\":{\"body\":\"<path/>\"}},\"info\":{\"name\":\"Material Design Icons\",\"author\":{\"name\":\"Pictogrammers\"},\"license\":{\"spdx\":\"Apache-2.0\"}}}")?
+
+    let report = generate_license_report(store)
+    assert report.contains("| `lucide` |")
+    assert report.contains("ISC")
+    assert report.contains("| `mdi` |")
+    assert report.contains("Apache-2.0")
+}
+
+test "ui adapter builds IconComponentSpec with resolved SVG" {
+    let store = Iconify.new()
+    let _ = store.register_json("{\"prefix\":\"lucide\",\"icons\":{\"bell\":{\"body\":\"<path stroke=\\\"currentColor\\\"/>\"}}}")?
+
+    let opts = RenderOptions.sized(28)
+    opts.color = "#2b6cb0"
+    opts.title = "Notifications"
+
+    let spec = icon_spec(mut store, "lucide:bell", opts)?
+    assert spec.id == "lucide:bell"
+    assert spec.width == 28
+    assert spec.height == 28
+    assert spec.color == "#2b6cb0"
+    assert spec.title == "Notifications"
+    assert spec.svg.contains("<title>Notifications</title>")
+    assert spec.svg.contains("#2b6cb0")
+}
+
+test "scale test registers resolves caches and searches 500 icons" {
+    let big = IconSet.new("bench")
+    let i: i64 = 0
+    while i < 500 {
+        big.add_icon(
+            "icon-${i}",
+            IconData {
+                body: "<path d=\"M0 0h24v24H0z\"/>",
+                width: 24,
+                height: 24,
+                left: 0,
+                top: 0,
+                transform: Transform.identity(),
+            },
+        )
+        i = i + 1
+    }
+
+    let store = Iconify.new()
+    store.register_set(move big)
+
+    let first = store.get("bench:icon-42")?
+    let second = store.get("bench:icon-42")?
+    assert first.name == "icon-42"
+    assert second.name == "icon-42"
+    assert store.cache.hits == 1
+    assert store.cache.misses == 1
+
+    let matches = store.search("icon-42")
+    assert matches.len() >= 11
+}
