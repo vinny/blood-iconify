@@ -53,7 +53,7 @@ blood test tests/
 
 ## Requirements
 
-- **Blood `v0.0.27`** (pre-alpha; breaking changes may happen before `1.0`).
+- **Blood `v0.0.28`** (pre-alpha; breaking changes may happen before `1.0`).
 
 ## Usage
 
