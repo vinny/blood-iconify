@@ -4,6 +4,15 @@ All notable changes to `blood-iconify` are recorded in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-31
+
+### Changed
+
+- Updated `package.lock` (`color`, `svg`, `xml`) from `c3b7430d145e` to `e81cbcb1b714` for Blood `v0.0.29`.
+- Updated CI (`blood-tests.yml`), `README.md`, and `docs/getting-started.md` to Blood `v0.0.29`.
+- Checked Blood `v0.0.29` release notes; no code changes required (core library, CLI, demo, and `blood_iconify_ui` pass unchanged on `v0.0.29`).
+- Bumped workspace package versions to `0.2.3`.
+
 ## [0.2.2] - 2026-12-30
 
 ### Changed
