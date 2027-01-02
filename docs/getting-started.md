@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Blood `v0.0.29`
+- Blood `v0.0.30`
 
 ## Add to a project
 

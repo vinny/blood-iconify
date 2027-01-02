@@ -89,7 +89,7 @@ pub fn main() fails { std.sys.IoError, std.Malformed, blood_iconify.IconError } 
         } else if cmd == "licenses" && args.len() >= 2 {
             cmd_licenses(args, 1)?
         } else {
-            write_line("blood-iconify CLI (v0.2.3)")?
+            write_line("blood-iconify CLI (v0.2.4)")?
             write_line("commands: collections | search <file> <q> | render <file> <name> [size] [color] | subset <file> <out> <a,b> | licenses <files...>")?
         }
     }
